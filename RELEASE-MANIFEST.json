@@ -1,0 +1,12 @@
+{
+  "project": "APS Tinkering Lab Robokriti 2026",
+  "release": "improved-clean-release-2026-08-19",
+  "changes": [
+    "event-name consistency",
+    "registration auth null-safety",
+    "registration-id collision check",
+    "legacy file cleanup",
+    "admin duplicate-id fix"
+  ],
+  "entry": "index.html"
+}
