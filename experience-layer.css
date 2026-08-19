@@ -1,0 +1,81 @@
+
+/* =========================================================
+   ROBOKRITI 2026 — EXPERIENCE LAYER
+   Safe additive UI system. Loaded last so it can modernize
+   the existing pages without changing their content/data model.
+========================================================= */
+:root{
+  --rk-bg:#050912;--rk-panel:rgba(10,18,33,.72);--rk-panel-2:rgba(15,27,47,.82);
+  --rk-line:rgba(125,211,252,.14);--rk-text:#f4f8ff;--rk-muted:#91a1b9;
+  --rk-cyan:#42d9ff;--rk-blue:#6d7cff;--rk-green:#53e6a4;
+  --rk-shadow:0 24px 70px rgba(0,0,0,.35);--rk-radius:20px;
+}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden}
+body::selection{background:rgba(66,217,255,.28);color:#fff}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease,opacity .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rk-cyan);outline-offset:3px}
+a{text-decoration-thickness:1px;text-underline-offset:3px}
+.site-header,.help-nav,.topbar,.sidebar{backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.site-header{border-bottom-color:var(--rk-line)!important}
+.site-header .brand img,.help-nav img,.sidebar-brand img{filter:drop-shadow(0 8px 20px rgba(66,217,255,.12))}
+.btn,.nav-register,.arena-card,.core-card,.leadership-feature,.origin-grid,.phase-strip>div{
+  will-change:transform;
+}
+.btn:hover,.nav-register:hover{transform:translateY(-2px)}
+.arena-card,.core-card,.leadership-feature,.origin-grid,.phase-strip>div{
+  border:1px solid var(--rk-line)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.18);
+}
+.arena-card:hover,.core-card:hover,.leadership-feature:hover{transform:translateY(-5px);box-shadow:var(--rk-shadow);border-color:rgba(66,217,255,.3)!important}
+.section{scroll-margin-top:90px}
+.hero{isolation:isolate}
+.hero-content{position:relative;z-index:3}
+.hero-grid{opacity:.42}
+.phase-strip{position:relative;z-index:2}
+.phase-strip>div{border-radius:16px}
+input,select,textarea{border-radius:12px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(66,217,255,.08)!important}
+[disabled],[aria-disabled="true"]{cursor:not-allowed!important;opacity:.58}
+.hidden{display:none!important}
+.rk-reduced-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* Public forms */
+.registration-container,.help-container{position:relative}
+.registration-card,.help-card,.login-card,.card{
+  box-shadow:var(--rk-shadow);
+  border-color:var(--rk-line)!important;
+}
+.form-message{border-radius:12px}
+button[type=submit]:not(:disabled){box-shadow:0 12px 28px rgba(66,217,255,.1)}
+button[type=submit]:active:not(:disabled){transform:translateY(1px)}
+
+/* Admin / agent */
+.app,.admin-shell,.dashboard,.agent-dashboard{isolation:isolate}
+.sidebar{border-right-color:var(--rk-line)!important}
+.stat-card,.panel,.table-container,.content-card,.ticket-card,.agent-card{
+  border-color:var(--rk-line)!important;
+  box-shadow:0 14px 45px rgba(0,0,0,.2);
+}
+table{border-collapse:separate;border-spacing:0}
+th{position:sticky;top:0;z-index:1}
+.toast,.modal,.overlay{backdrop-filter:blur(16px)}
+.modal-content,.modal-box{border-color:var(--rk-line)!important;box-shadow:var(--rk-shadow)}
+
+/* Loading states */
+.rk-progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:99999;background:linear-gradient(90deg,var(--rk-cyan),var(--rk-blue));box-shadow:0 0 14px rgba(66,217,255,.55)}
+.rk-live{display:inline-flex;align-items:center;gap:7px}
+.rk-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rk-green);box-shadow:0 0 12px rgba(83,230,164,.75);animation:rkPulse 1.8s infinite}
+@keyframes rkPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+@media(max-width:700px){
+  .site-header{padding-inline:14px!important}
+  .hero-content{padding-inline:20px}
+  .section{padding-inline:20px!important}
+  .phase-strip{grid-template-columns:1fr!important;margin-inline:16px}
+  .phase-strip>div{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}

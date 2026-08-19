@@ -1,12 +1,20 @@
 {
   "project": "APS Tinkering Lab Robokriti 2026",
-  "release": "improved-clean-release-2026-08-19",
-  "changes": [
-    "event-name consistency",
-    "registration auth null-safety",
-    "registration-id collision check",
-    "legacy file cleanup",
-    "admin duplicate-id fix"
+  "release": "production-experience-security",
+  "generated": "2026-08-19",
+  "validation": {
+    "javascript_syntax_errors": 0,
+    "duplicate_html_ids": 0,
+    "broken_local_html_references": 0,
+    "broken_local_js_imports": 0
+  },
+  "security_files": [
+    "firebase-main-production.rules.json",
+    "firebase-help-production.rules.json",
+    "SECURITY.md"
   ],
-  "entry": "index.html"
+  "experience_files": [
+    "experience-layer.css",
+    "experience-layer.js"
+  ]
 }

@@ -22,26 +22,12 @@ const getTeamSize = () => Number(document.querySelector('input[name="TeamSize"]:
 const getSelectedEvents = () => [...document.querySelectorAll('input[name="Events"]:checked')].map(x => x.value);
 const generateId = () => {
   const year = new Date().getFullYear();
-  const random = Math.floor(100000 + Math.random() * 900000);
-  return `APS-RBC-${year}-${random}`;
+  const time = Date.now().toString(36).toUpperCase();
+  const random = globalThis.crypto?.getRandomValues
+    ? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,"0")).join("").toUpperCase()
+    : Math.random().toString(36).slice(2,10).toUpperCase();
+  return `APS-RBC-${year}-${time}-${random}`;
 };
-const showMessage = (msg, type="error") => { formMessage.textContent = msg; formMessage.className = `form-message ${type}`; };
-
-async function generateUniqueRegistrationId() {
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const id = generateId();
-    try {
-      const snapshot = await get(ref(db, `registrationStatusLookup/${id}`));
-      if (!snapshot.exists()) return id;
-    } catch (error) {
-      // If the optional lookup path is not readable, the primary registration
-      // write remains the source of truth. A high-entropy ID is still used.
-      console.warn("Registration ID lookup unavailable:", error);
-      return id;
-    }
-  }
-  throw new Error("Could not create a unique registration ID. Please try again.");
-}
 
 function createMemberCard(number) {
   const card = document.createElement("div");
@@ -102,7 +88,7 @@ form?.addEventListener("submit", async e => {
       }
     }
     const teamSize = getTeamSize();
-    const registrationId = await generateUniqueRegistrationId();
+    const registrationId = generateId();
     const data = {
       registrationId,
       TeamSize: teamSize,
@@ -132,19 +118,6 @@ form?.addEventListener("submit", async e => {
        because many Firebase Realtime Database rule sets permit /registrations
        but do not permit the secondary status-lookup path. */
     await set(registrationRef, data);
-
-    /* Secondary lookup is useful for support tracking, but must never make a
-       successful registration look like a failure. */
-    try {
-      await set(ref(db, `registrationStatusLookup/${registrationId}`), {
-        registrationId,
-        status: "Pending Approval",
-        statusNote: "Our team will review your registration and contact you soon.",
-        updatedAt: Date.now()
-      });
-    } catch (lookupError) {
-      console.warn("Status lookup write skipped:", lookupError);
-    }
     if (window.emailjs) emailjs.send("service_5m4uzhb","template_5qb8b2p",data).catch(()=>{});
     sessionStorage.setItem("apsRegistrationId", data.registrationId);
     sessionStorage.setItem("apsRegistrationName", data.StudentName);
