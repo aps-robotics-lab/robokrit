@@ -1,0 +1,26 @@
+
+/* APS Robokriti 2026 — Ultimate production UX layer */
+:root {
+  --rk-cyan:#27e7ff; --rk-blue:#5b8cff; --rk-bg:#020711;
+  --rk-panel:rgba(8,16,31,.72); --rk-border:rgba(120,190,255,.16);
+}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--rk-cyan);outline-offset:3px;border-radius:7px}
+button:not(:disabled),a{transition:transform .18s ease,opacity .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:hover:not(:disabled),a:hover{transform:translateY(-1px)}
+button:active:not(:disabled),a:active{transform:translateY(0)}
+button:disabled{cursor:not-allowed;opacity:.6}
+::selection{background:rgba(39,231,255,.24)}
+[hidden],.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media (max-width:720px){
+ button,.btn,a.button,.nav-register{min-height:44px}
+ input,select,textarea{font-size:16px!important}
+}

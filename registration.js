@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-import { getDatabase, ref, push, set, get } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
+import { getDatabase, ref, push, set, update } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 import { mainFirebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(mainFirebaseConfig);
@@ -21,13 +21,12 @@ const getValue = id => document.getElementById(id)?.value.trim() || "";
 const getTeamSize = () => Number(document.querySelector('input[name="TeamSize"]:checked')?.value || 1);
 const getSelectedEvents = () => [...document.querySelectorAll('input[name="Events"]:checked')].map(x => x.value);
 const generateId = () => {
-  const year = new Date().getFullYear();
-  const time = Date.now().toString(36).toUpperCase();
-  const random = globalThis.crypto?.getRandomValues
-    ? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2,"0")).join("").toUpperCase()
-    : Math.random().toString(36).slice(2,10).toUpperCase();
-  return `APS-RBC-${year}-${time}-${random}`;
+  const bytes = new Uint32Array(1);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else bytes[0] = Date.now() >>> 0;
+  return `APS-RBC-${new Date().getFullYear()}-${String(bytes[0] % 1000000).padStart(6,"0")}`;
 };
+const showMessage = (msg, type="error") => { formMessage.textContent = msg; formMessage.className = `form-message ${type}`; };
 
 function createMemberCard(number) {
   const card = document.createElement("div");
@@ -103,7 +102,7 @@ form?.addEventListener("submit", async e => {
       Remarks: getValue("remarks"),
       status: "Pending Approval",
       statusNote: "Our team will review your registration and contact you soon.",
-      createdBy: auth.currentUser?.uid || "anonymous",
+      createdBy: auth.currentUser.uid,
       createdAt: Date.now(),
       timestamp: Date.now()
     };
@@ -118,6 +117,19 @@ form?.addEventListener("submit", async e => {
        because many Firebase Realtime Database rule sets permit /registrations
        but do not permit the secondary status-lookup path. */
     await set(registrationRef, data);
+
+    /* Secondary lookup is useful for support tracking, but must never make a
+       successful registration look like a failure. */
+    try {
+      await set(ref(db, `registrationStatusLookup/${registrationId}`), {
+        registrationId,
+        status: "Pending Approval",
+        statusNote: "Our team will review your registration and contact you soon.",
+        updatedAt: Date.now()
+      });
+    } catch (lookupError) {
+      console.warn("Status lookup write skipped:", lookupError);
+    }
     if (window.emailjs) emailjs.send("service_5m4uzhb","template_5qb8b2p",data).catch(()=>{});
     sessionStorage.setItem("apsRegistrationId", data.registrationId);
     sessionStorage.setItem("apsRegistrationName", data.StudentName);

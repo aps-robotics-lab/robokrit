@@ -233,8 +233,8 @@ const editMobileNumber =
 const editEmailAddress =
     document.getElementById("editEmailAddress");
 
-const editTeamName =
-    document.getElementById("editTeamName");
+const editRegistrationTeamName =
+    document.getElementById("editRegistrationTeamName");
 
 const editMembers =
     document.getElementById("editMembers");
@@ -771,15 +771,15 @@ function normalizeEventName(value) {
             "Robo Tug of War",
 
         "robo soccer":
-            "Robo Soccer",
+            "Robo Saucer",
         "robo saucer":
-            "Robo Soccer",
+            "Robo Saucer",
 
         "soccer":
-            "Robo Soccer",
+            "Robo Saucer",
 
         "robosoccer":
-            "Robo Soccer"
+            "Robo Saucer"
 
     };
 
@@ -1504,7 +1504,7 @@ function renderStats() {
             ([, data]) =>
                 hasEvent(
                     data,
-                    "Robo Soccer"
+                    "Robo Saucer"
                 )
         ).length;
 
@@ -2749,12 +2749,12 @@ function openEdit(key) {
     }
 
 
-    if (editTeamName) {
+    if (editRegistrationTeamName) {
 
         const value =
             getTeamName(data);
 
-        editTeamName.value =
+        editRegistrationTeamName.value =
             value === "—"
                 ? ""
                 : value;
@@ -2888,10 +2888,10 @@ editForm?.addEventListener(
              * Keep it if the admin UI has the field.
              */
 
-            if (editTeamName) {
+            if (editRegistrationTeamName) {
 
                 updates.TeamName =
-                    editTeamName.value.trim();
+                    editRegistrationTeamName.value.trim();
 
             }
 
@@ -3923,20 +3923,6 @@ function showAuthError(message) {
 onAuthStateChanged(
     auth,
     async user => {
-
-        console.log(
-            "Firebase auth state:",
-            user
-                ? {
-                    uid: user.uid,
-                    email: user.email,
-                    provider:
-                        user.providerData?.[0]
-                            ?.providerId
-                }
-                : "NO USER"
-        );
-
 
         /* -------------------------------------------------
            NOT LOGGED IN

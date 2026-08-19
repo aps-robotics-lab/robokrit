@@ -1,0 +1,15 @@
+{
+  "project": "APS Tinkering Lab Robokriti 2026",
+  "release": "ULTIMATE",
+  "validation": {
+    "javascript_syntax_errors": 0,
+    "duplicate_html_ids": 0,
+    "broken_local_references": 0
+  },
+  "security_files": [
+    "database.rules.main.json",
+    "database.rules.help.json",
+    "SECURITY.md"
+  ],
+  "ux_layer": "production-ultimate.css"
+}

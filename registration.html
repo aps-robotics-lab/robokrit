@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://api.emailjs.com https://*.emailjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#020607"><meta name="description" content="Registration for APS Tinkering Lab Robokriti 2026">
 <title>Registration | APS Tinkering Lab Robokriti 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="reference-theme.css">
 <link rel="stylesheet" href="smooth-motion.css">
     <link rel="stylesheet" href="rk-final.css">
-  <link rel="stylesheet" href="experience-layer.css">
+<link rel="stylesheet" href="production-ultimate.css">
 </head>
 <body>
 <div class="page-background"><div class="grid-overlay"></div><div class="glow glow-one"></div><div class="glow glow-two"></div></div>
@@ -70,7 +70,7 @@
   <label class="event-option"><input type="checkbox" name="Events" value="Robo Race"><span class="event-option-card"><span class="event-icon"><i class="fa-solid fa-flag-checkered"></i></span><span class="event-text"><strong>Robo Race</strong><small>Speed &amp; precision</small></span></span></label>
   <label class="event-option"><input type="checkbox" name="Events" value="Robo War"><span class="event-option-card"><span class="event-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="event-text"><strong>Robo War</strong><small>Strategy &amp; controlled combat</small></span></span></label>
   <label class="event-option"><input type="checkbox" name="Events" value="Robo Tug of War"><span class="event-option-card"><span class="event-icon"><i class="fa-solid fa-handshake"></i></span><span class="event-text"><strong>Robo Tug of War</strong><small>Traction &amp; strength</small></span></span></label>
-  <label class="event-option"><input type="checkbox" name="Events" value="Robo Soccer"><span class="event-option-card"><span class="event-icon"><i class="fa-solid fa-futbol"></i></span><span class="event-text"><strong>Robo Soccer</strong><small>Control &amp; teamwork</small></span></span></label>
+  <label class="event-option"><input type="checkbox" name="Events" value="Robo Saucer"><span class="event-option-card"><span class="event-icon"><i class="fa-solid fa-futbol"></i></span><span class="event-text"><strong>Robo Saucer</strong><small>Control &amp; teamwork</small></span></span></label>
  </div>
  <div id="eventError" class="field-error"></div>
  <div class="field" style="margin-top:20px"><label for="remarks">Remarks <span class="optional">Optional</span></label><textarea id="remarks" rows="4" maxlength="500" placeholder="Any relevant information for the organising team"></textarea></div>
@@ -86,6 +86,5 @@
 <script src="production-polish.js" defer></script>
     <script src="robokriti-perfection.js" defer></script>
     <script src="rk-final.js" defer></script>
-  <script src="experience-layer.js" defer></script>
 </body>
 </html>
